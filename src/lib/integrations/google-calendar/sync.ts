@@ -16,10 +16,6 @@ export async function upsertGoogleCalendarEvent(
   calendarId: string,
   event: CalendarEventInput,
 ): Promise<string> {
-  const start = parseISO(event.date);
-  const endExclusive = format(addDays(start, 1), "yyyy-MM-dd");
-  const startKey = format(start, "yyyy-MM-dd");
-
   const res = await fetch(
     `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(calendarId)}/events`,
     {
@@ -28,12 +24,7 @@ export async function upsertGoogleCalendarEvent(
         Authorization: `Bearer ${accessToken}`,
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({
-        summary: event.title,
-        description: event.description,
-        start: { date: startKey },
-        end: { date: endExclusive },
-      }),
+      body: JSON.stringify(googleAllDayBody(event)),
     },
   );
 
@@ -45,6 +36,62 @@ export async function upsertGoogleCalendarEvent(
   const data = (await res.json()) as { id?: string };
   if (!data.id) throw new Error("Google Calendar response missing event id");
   return data.id;
+}
+
+function googleAllDayBody(event: CalendarEventInput) {
+  const start = parseISO(event.date);
+  const endExclusive = format(addDays(start, 1), "yyyy-MM-dd");
+  const startKey = format(start, "yyyy-MM-dd");
+  return {
+    summary: event.title,
+    description: event.description,
+    start: { date: startKey },
+    end: { date: endExclusive },
+  };
+}
+
+export async function patchGoogleCalendarEvent(
+  accessToken: string,
+  calendarId: string,
+  externalEventId: string,
+  event: CalendarEventInput,
+): Promise<void> {
+  const res = await fetch(
+    `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(calendarId)}/events/${encodeURIComponent(externalEventId)}`,
+    {
+      method: "PATCH",
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(googleAllDayBody(event)),
+    },
+  );
+
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(`Google Calendar patch failed: ${text.slice(0, 200)}`);
+  }
+}
+
+export async function deleteGoogleCalendarEvent(
+  accessToken: string,
+  calendarId: string,
+  externalEventId: string,
+): Promise<void> {
+  const res = await fetch(
+    `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(calendarId)}/events/${encodeURIComponent(externalEventId)}`,
+    {
+      method: "DELETE",
+      headers: { Authorization: `Bearer ${accessToken}` },
+    },
+  );
+
+  if (res.status === 404 || res.status === 410) return;
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(`Google Calendar delete failed: ${text.slice(0, 200)}`);
+  }
 }
 
 export async function ensureGoogleAccessToken(

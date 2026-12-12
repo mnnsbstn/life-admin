@@ -4,6 +4,7 @@ import {
 } from "@/lib/calendar/event-builders";
 import {
   ensureGoogleAccessToken,
+  patchGoogleCalendarEvent,
   upsertGoogleCalendarEvent,
 } from "@/lib/integrations/google-calendar/sync";
 import { withDerivedReminderStatus } from "@/lib/domain/reminder-status";
@@ -11,6 +12,7 @@ import { getRepositories } from "@/lib/repositories";
 
 export interface GoogleCalendarSyncResult {
   created: number;
+  updated: number;
   skipped: number;
 }
 
@@ -38,6 +40,7 @@ export async function syncHouseholdToGoogleCalendar(
   );
 
   let created = 0;
+  let updated = 0;
   let skipped = 0;
 
   const push = async (
@@ -52,7 +55,13 @@ export async function syncHouseholdToGoogleCalendar(
       sourceId,
     );
     if (existing) {
-      skipped += 1;
+      await patchGoogleCalendarEvent(
+        accessToken,
+        connection.calendarId,
+        existing.externalEventId,
+        event,
+      );
+      updated += 1;
       return;
     }
     const externalId = await upsertGoogleCalendarEvent(
@@ -82,5 +91,5 @@ export async function syncHouseholdToGoogleCalendar(
     }
   }
 
-  return { created, skipped };
+  return { created, updated, skipped };
 }

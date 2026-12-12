@@ -8,6 +8,7 @@ export async function disconnectGoogleCalendarAction(): Promise<void> {
 
 export async function syncGoogleCalendarAction(): Promise<{
   created: number;
+  updated: number;
   skipped: number;
 }> {
   return blocked();

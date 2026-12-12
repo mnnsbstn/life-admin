@@ -89,4 +89,8 @@ export const mockCalendarIntegrationRepository: CalendarIntegrationRepository =
       synced.set(key, row);
       return row;
     },
+
+    async deleteSyncedEvent(userId, provider, sourceKind, sourceId) {
+      synced.delete(syncKey(userId, provider, sourceKind, sourceId));
+    },
   };

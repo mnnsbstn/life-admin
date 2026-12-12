@@ -4,6 +4,7 @@ import {
 } from "@/lib/calendar/event-builders";
 import {
   ensureMicrosoftAccessToken,
+  patchMicrosoftCalendarEvent,
   upsertMicrosoftCalendarEvent,
 } from "@/lib/integrations/microsoft-calendar/sync";
 import { withDerivedReminderStatus } from "@/lib/domain/reminder-status";
@@ -34,6 +35,7 @@ export async function syncHouseholdToMicrosoftCalendar(
   );
 
   let created = 0;
+  let updated = 0;
   let skipped = 0;
 
   const push = async (
@@ -48,7 +50,12 @@ export async function syncHouseholdToMicrosoftCalendar(
       sourceId,
     );
     if (existing) {
-      skipped += 1;
+      await patchMicrosoftCalendarEvent(
+        accessToken,
+        existing.externalEventId,
+        event,
+      );
+      updated += 1;
       return;
     }
     const externalId = await upsertMicrosoftCalendarEvent(accessToken, event);
@@ -74,5 +81,5 @@ export async function syncHouseholdToMicrosoftCalendar(
     }
   }
 
-  return { created, skipped };
+  return { created, updated, skipped };
 }
