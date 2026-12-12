@@ -23,7 +23,6 @@ export async function disconnectGoogleCalendarAction(): Promise<void> {
 export async function syncGoogleCalendarAction(): Promise<{
   created: number;
   updated: number;
-  skipped: number;
 }> {
   if (isGitHubPagesPreview()) {
     throw new Error("Read-only GitHub Pages demo");

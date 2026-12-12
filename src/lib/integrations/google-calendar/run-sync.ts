@@ -13,7 +13,6 @@ import { getRepositories } from "@/lib/repositories";
 export interface GoogleCalendarSyncResult {
   created: number;
   updated: number;
-  skipped: number;
 }
 
 export async function syncHouseholdToGoogleCalendar(
@@ -41,7 +40,6 @@ export async function syncHouseholdToGoogleCalendar(
 
   let created = 0;
   let updated = 0;
-  let skipped = 0;
 
   const push = async (
     sourceKind: string,
@@ -91,5 +89,5 @@ export async function syncHouseholdToGoogleCalendar(
     }
   }
 
-  return { created, updated, skipped };
+  return { created, updated };
 }

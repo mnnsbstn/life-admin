@@ -9,7 +9,6 @@ export async function disconnectMicrosoftCalendarAction(): Promise<void> {
 export async function syncMicrosoftCalendarAction(): Promise<{
   created: number;
   updated: number;
-  skipped: number;
 }> {
   return blocked();
 }
