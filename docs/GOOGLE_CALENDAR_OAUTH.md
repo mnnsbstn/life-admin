@@ -29,4 +29,4 @@ Apply migration `20261111130000_calendar_integrations.sql` (`user_calendar_conne
 
 - Push only (no import from Google).
 - **Reminders:** edit/abschließen/löschen aktualisiert bzw. entfernt den Google-Termin, wenn er zuvor synchronisiert wurde.
-- Vertrags-Termine: manueller Sync patcht bestehende Einträge; keine Auto-Mirror bei Vertrags-CRUD.
+- **Vertrags-Termine:** Bearbeiten/Löschen spiegelt Kündigung/Ende in verbundene Kalender (wenn synchronisiert).

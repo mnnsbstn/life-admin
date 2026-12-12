@@ -246,7 +246,7 @@ export function SettingsView({
           <DetailField label="Version" value="V0.3" />
           <DetailField
             label="Als Nächstes"
-            value="Vertrags-Kalender-Mirror, Resend-Raw-Inbox"
+            value="Resend-Raw-Inbox, Import aus Kalender"
           />
         </DetailFieldList>
       </DetailSection>

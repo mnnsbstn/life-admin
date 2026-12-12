@@ -93,4 +93,18 @@ export const mockCalendarIntegrationRepository: CalendarIntegrationRepository =
     async deleteSyncedEvent(userId, provider, sourceKind, sourceId) {
       synced.delete(syncKey(userId, provider, sourceKind, sourceId));
     },
+
+    async listSyncedEventsForContract(userId, contractId) {
+      const rows: CalendarSyncedEvent[] = [];
+      for (const row of synced.values()) {
+        if (
+          row.userId === userId &&
+          row.sourceId === contractId &&
+          row.sourceKind.startsWith("contract_")
+        ) {
+          rows.push(row);
+        }
+      }
+      return rows;
+    },
   };
