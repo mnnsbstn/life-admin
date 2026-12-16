@@ -189,4 +189,19 @@ export const supabaseCalendarIntegrationRepository: CalendarIntegrationRepositor
 
       if (error) throw new Error(error.message);
     },
+
+    async listSyncedEventsForContract(userId, contractId) {
+      const supabase = await createSupabaseServerClient();
+      if (!supabase) return [];
+
+      const { data, error } = await supabase
+        .from("calendar_synced_events")
+        .select("*")
+        .eq("user_id", userId)
+        .eq("source_id", contractId)
+        .like("source_kind", "contract_%");
+
+      if (error) throw new Error(error.message);
+      return (data as SyncedRow[]).map(mapSynced);
+    },
   };

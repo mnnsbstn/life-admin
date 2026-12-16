@@ -149,6 +149,10 @@ export interface CalendarIntegrationRepository {
     sourceKind: string,
     sourceId: string,
   ): Promise<void>;
+  listSyncedEventsForContract(
+    userId: UUID,
+    contractId: UUID,
+  ): Promise<CalendarSyncedEvent[]>;
 }
 
 export interface Repositories {

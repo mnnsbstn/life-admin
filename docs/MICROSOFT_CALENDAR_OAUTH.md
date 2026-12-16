@@ -27,4 +27,4 @@ Run migrations through `20261111140000_calendar_provider_microsoft.sql` (`calend
 
 - Push only (no import from Outlook).
 - **Reminders:** edit, complete, or delete updates or removes the Graph event when previously synced (same as Google).
-- Contract milestones: patched on manual sync; no auto-mirror on contract CRUD.
+- Contract milestones: mirror on contract edit/delete when previously synced (same as Google).
