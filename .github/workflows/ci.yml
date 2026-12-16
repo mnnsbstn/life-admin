@@ -37,7 +37,8 @@ jobs:
         run: npm run build
 
   e2e-mock:
-    runs-on: ubuntu-latest
+    # Playwright chromium is not yet published for ubuntu-latest (26.04).
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 

@@ -73,7 +73,7 @@ export function MicrosoftCalendarPanel({
       try {
         const result = await syncMicrosoftCalendarAction();
         toast.success(
-          `Sync: ${result.created} neu, ${result.skipped} bereits vorhanden.`,
+          `Sync: ${result.created} neu, ${result.updated} aktualisiert.`,
         );
       } catch {
         toast.error("Synchronisation fehlgeschlagen.");

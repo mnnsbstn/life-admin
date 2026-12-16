@@ -74,7 +74,7 @@ export function GoogleCalendarPanel({
       try {
         const result = await syncGoogleCalendarAction();
         toast.success(
-          `Sync: ${result.created} neu, ${result.skipped} bereits vorhanden.`,
+          `Sync: ${result.created} neu, ${result.updated} aktualisiert.`,
         );
       } catch {
         toast.error("Synchronisation fehlgeschlagen.");

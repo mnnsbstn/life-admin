@@ -27,6 +27,6 @@ Apply migration `20261111130000_calendar_integrations.sql` (`user_calendar_conne
 
 ## Limits (V0.4)
 
-- Google only (Microsoft backlog).
 - Push only (no import from Google).
-- Updates/deletes in Life Admin do not update Google events yet.
+- **Reminders:** edit/abschließen/löschen aktualisiert bzw. entfernt den Google-Termin, wenn er zuvor synchronisiert wurde.
+- **Vertrags-Termine:** Bearbeiten/Löschen spiegelt Kündigung/Ende in verbundene Kalender (wenn synchronisiert).

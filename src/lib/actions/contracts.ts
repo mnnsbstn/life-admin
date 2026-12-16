@@ -16,6 +16,10 @@ import {
   parseEuroToCents,
   parseOptionalInt,
 } from "@/lib/forms/parse";
+import {
+  mirrorContractToCalendars,
+  removeContractFromCalendars,
+} from "@/lib/integrations/calendar-contract-mirror";
 import { getRepositories } from "@/lib/repositories";
 
 function toEntity(values: ContractFormValues, householdId: string) {
@@ -68,22 +72,26 @@ export async function updateContractAction(
   values: ContractFormValues,
 ) {
   const parsed = contractSchema.parse(values);
-  await getRepositories().contracts.update(
-    id,
-    toEntity(parsed, (await getAppSession()).householdId),
-  );
+  const { userId, householdId } = await getAppSession();
+  const repos = getRepositories();
+  await repos.contracts.update(id, toEntity(parsed, householdId));
+  const contract = await repos.contracts.getById(id);
+  if (contract) {
+    await mirrorContractToCalendars(userId, contract);
+  }
   revalidateLifeAdminCore();
   redirect(`/contracts/${id}`);
 }
 
 export async function deleteContractAction(id: string) {
-  const { householdId } = await getAppSession();
+  const { householdId, userId } = await getAppSession();
   const repos = getRepositories();
   await assertEntityInHousehold(
     (entityId) => repos.contracts.getById(entityId),
     id,
     householdId,
   );
+  await removeContractFromCalendars(userId, id);
   await repos.contracts.delete(id);
   revalidateLifeAdminCore();
   redirect("/contracts");

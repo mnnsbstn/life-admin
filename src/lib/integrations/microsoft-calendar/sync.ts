@@ -9,28 +9,31 @@ import type {
 
 const EVENT_TIMEZONE = "Europe/Berlin";
 
+function microsoftAllDayBody(event: CalendarEventInput) {
+  const start = parseISO(event.date);
+  const end = addDays(start, 1);
+  return {
+    subject: event.title,
+    body: event.description
+      ? { contentType: "text", content: event.description }
+      : undefined,
+    isAllDay: true,
+    start: { dateTime: format(start, "yyyy-MM-dd"), timeZone: EVENT_TIMEZONE },
+    end: { dateTime: format(end, "yyyy-MM-dd"), timeZone: EVENT_TIMEZONE },
+  };
+}
+
 export async function upsertMicrosoftCalendarEvent(
   accessToken: string,
   event: CalendarEventInput,
 ): Promise<string> {
-  const start = parseISO(event.date);
-  const end = addDays(start, 1);
-
   const res = await fetch("https://graph.microsoft.com/v1.0/me/events", {
     method: "POST",
     headers: {
       Authorization: `Bearer ${accessToken}`,
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({
-      subject: event.title,
-      body: event.description
-        ? { contentType: "text", content: event.description }
-        : undefined,
-      isAllDay: true,
-      start: { dateTime: format(start, "yyyy-MM-dd"), timeZone: EVENT_TIMEZONE },
-      end: { dateTime: format(end, "yyyy-MM-dd"), timeZone: EVENT_TIMEZONE },
-    }),
+    body: JSON.stringify(microsoftAllDayBody(event)),
   });
 
   if (!res.ok) {
@@ -72,4 +75,46 @@ export async function ensureMicrosoftAccessToken(
     expires,
   );
   return refreshed.access_token;
+}
+
+export async function patchMicrosoftCalendarEvent(
+  accessToken: string,
+  externalEventId: string,
+  event: CalendarEventInput,
+): Promise<void> {
+  const res = await fetch(
+    `https://graph.microsoft.com/v1.0/me/events/${encodeURIComponent(externalEventId)}`,
+    {
+      method: "PATCH",
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(microsoftAllDayBody(event)),
+    },
+  );
+
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(`Microsoft Graph patch failed: ${text.slice(0, 200)}`);
+  }
+}
+
+export async function deleteMicrosoftCalendarEvent(
+  accessToken: string,
+  externalEventId: string,
+): Promise<void> {
+  const res = await fetch(
+    `https://graph.microsoft.com/v1.0/me/events/${encodeURIComponent(externalEventId)}`,
+    {
+      method: "DELETE",
+      headers: { Authorization: `Bearer ${accessToken}` },
+    },
+  );
+
+  if (res.status === 404) return;
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(`Microsoft Graph delete failed: ${text.slice(0, 200)}`);
+  }
 }

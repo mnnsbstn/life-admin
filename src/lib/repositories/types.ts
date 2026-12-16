@@ -143,6 +143,16 @@ export interface CalendarIntegrationRepository {
   recordSyncedEvent(
     row: Omit<CalendarSyncedEvent, "id" | "createdAt"> & { id?: UUID },
   ): Promise<CalendarSyncedEvent>;
+  deleteSyncedEvent(
+    userId: UUID,
+    provider: CalendarProvider,
+    sourceKind: string,
+    sourceId: string,
+  ): Promise<void>;
+  listSyncedEventsForContract(
+    userId: UUID,
+    contractId: UUID,
+  ): Promise<CalendarSyncedEvent[]>;
 }
 
 export interface Repositories {

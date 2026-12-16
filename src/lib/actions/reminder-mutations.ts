@@ -12,6 +12,7 @@ import {
 import type { ReminderLink } from "@/lib/domain/types";
 import { withDerivedReminderStatus } from "@/lib/domain/reminder-status";
 import { emptyToUndefined } from "@/lib/forms/parse";
+import { mirrorReminderToCalendars } from "@/lib/integrations/calendar-reminder-mirror";
 import { getRepositories } from "@/lib/repositories";
 
 function toLink(values: ReminderFormValues): ReminderLink {
@@ -60,7 +61,7 @@ export async function updateReminderAction(
   values: ReminderFormValues,
 ) {
   const parsed = reminderSchema.parse(values);
-  const { householdId } = await getAppSession();
+  const { householdId, userId } = await getAppSession();
   const repos = getRepositories();
   await assertEntityInHousehold(
     (entityId) => repos.reminders.getById(entityId),
@@ -68,6 +69,10 @@ export async function updateReminderAction(
     householdId,
   );
   await repos.reminders.update(id, toEntity(parsed, householdId));
+  const updated = await repos.reminders.getById(id);
+  if (updated) {
+    await mirrorReminderToCalendars(userId, updated);
+  }
   revalidateLifeAdminCore();
   redirect(`/reminders/${id}`);
 }

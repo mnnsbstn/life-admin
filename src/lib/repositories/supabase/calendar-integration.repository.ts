@@ -174,4 +174,34 @@ export const supabaseCalendarIntegrationRepository: CalendarIntegrationRepositor
       if (error) throw new Error(error.message);
       return mapSynced(data as SyncedRow);
     },
+
+    async deleteSyncedEvent(userId, provider, sourceKind, sourceId) {
+      const supabase = await createSupabaseServerClient();
+      if (!supabase) return;
+
+      const { error } = await supabase
+        .from("calendar_synced_events")
+        .delete()
+        .eq("user_id", userId)
+        .eq("provider", provider)
+        .eq("source_kind", sourceKind)
+        .eq("source_id", sourceId);
+
+      if (error) throw new Error(error.message);
+    },
+
+    async listSyncedEventsForContract(userId, contractId) {
+      const supabase = await createSupabaseServerClient();
+      if (!supabase) return [];
+
+      const { data, error } = await supabase
+        .from("calendar_synced_events")
+        .select("*")
+        .eq("user_id", userId)
+        .eq("source_id", contractId)
+        .like("source_kind", "contract_%");
+
+      if (error) throw new Error(error.message);
+      return (data as SyncedRow[]).map(mapSynced);
+    },
   };
