@@ -234,6 +234,7 @@ Erkennung: `lib/deployment-mode.ts` (`NEXT_PUBLIC_GITHUB_PAGES`).
 - Kalender Reminder-Mirror (Update/Löschen) — SBSTN-167
 - ~~Inbox Webhook (parse)~~ — `docs/INBOX_WEBHOOK.md`, SBSTN-116
 - ~~Inbox Webhook auto-apply~~ — `apply` + `householdId` / `INBOX_WEBHOOK_HOUSEHOLD_ID`, SBSTN-118
+- Resend inbound webhook — `docs/RESEND_INBOUND.md`, SBSTN-169
 
 ---
 

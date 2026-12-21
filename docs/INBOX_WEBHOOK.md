@@ -49,12 +49,13 @@ On failure after a successful parse, body includes `parse` and `error` (4xx/5xx)
 |-----|---------|
 | `INBOX_WEBHOOK_SECRET` | Shared secret for Bearer auth |
 | `INBOX_WEBHOOK_HOUSEHOLD_ID` | Optional pin — only this household receives `apply`; omit `householdId` in JSON |
+| `INBOX_WEBHOOK_AUTO_APPLY` | Used by Resend inbound only — see `docs/RESEND_INBOUND.md` |
 | `SUPABASE_SERVICE_ROLE_KEY` | Required for `apply` when `NEXT_PUBLIC_DATA_SOURCE=supabase` (RLS bypass) |
 | `SMART_CAPTURE_*` | Optional LLM (see `docs/SMART_CAPTURE.md`) |
 
 ## Integration ideas
 
 - Zapier / Make: email trigger → HTTP POST with body
-- Resend inbound (future): parse raw MIME → POST `text`
+- Resend inbound: `POST /api/inbox/resend` — see [RESEND_INBOUND.md](./RESEND_INBOUND.md)
 
 GitHub Pages static demo does not expose this route.
