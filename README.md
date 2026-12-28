@@ -1,6 +1,12 @@
 # Life Admin
 
-Life Admin is a central dashboard for organizing your private life — household, contracts, documents, reminders, and more.
+**Keep household contracts, documents and reminders in one place.**<br>
+Open the Today dashboard to see what needs your attention and which deadlines are coming up.
+
+[![View on GitHub](https://img.shields.io/badge/View_on-GitHub-181717?logo=github&logoColor=white)](https://github.com/mnnsbstn/life-admin)
+[![GitHub Stars](https://img.shields.io/github/stars/mnnsbstn/life-admin?style=social&label=Stars)](https://github.com/mnnsbstn/life-admin/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/mnnsbstn/life-admin?style=social&label=Fork)](https://github.com/mnnsbstn/life-admin/forks)
+![License not specified](https://img.shields.io/badge/license-not_specified-707780)
 
 **Roadmap & status:** [Linear — Life Admin](https://linear.app/mnnsbstn/project/life-admin-f1ba6d229b25) · [Linear sync](docs/LINEAR.md) · [V1 release playbook](docs/RELEASE_V1.md)
 
