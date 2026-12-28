@@ -185,7 +185,11 @@ export function SettingsView({
                 <code className="rounded bg-muted px-1 text-xs">
                   INBOX_WEBHOOK_HOUSEHOLD_ID
                 </code>
-                ) — <code className="text-xs">docs/INBOX_WEBHOOK.md</code>
+                ). Resend inbound:{" "}
+                <code className="rounded bg-muted px-1 text-xs">
+                  POST /api/inbox/resend
+                </code>{" "}
+                — <code className="text-xs">docs/RESEND_INBOUND.md</code>
               </span>
             }
           />

@@ -1,15 +1,14 @@
 import { NextResponse } from "next/server";
 
 import {
+  runInboxCapturePipeline,
+  wantsInboxApply,
+} from "@/lib/inbox/capture-pipeline";
+import {
   isInboxWebhookConfigured,
   verifyInboxWebhookSecret,
 } from "@/lib/inbox/webhook-auth";
-import { resolveInboxWebhookHouseholdId } from "@/lib/inbox/webhook-household";
-import {
-  applySmartCaptureToHousehold,
-  type SmartCaptureApplyMode,
-} from "@/lib/smart-capture/apply";
-import { parseSmartCaptureInput } from "@/lib/smart-capture/parse";
+import type { SmartCaptureApplyMode } from "@/lib/smart-capture/apply";
 
 type InboxCaptureBody = {
   text?: string;
@@ -17,10 +16,6 @@ type InboxCaptureBody = {
   householdId?: string;
   apply?: SmartCaptureApplyMode;
 };
-
-function wantsApply(apply: SmartCaptureApplyMode | undefined): apply is SmartCaptureApplyMode {
-  return apply === true || apply === "auto" || apply === "reminder" || apply === "document" || apply === "contract";
-}
 
 export async function POST(request: Request) {
   if (!isInboxWebhookConfigured()) {
@@ -49,41 +44,24 @@ export async function POST(request: Request) {
     text = (await request.text()).trim();
   }
 
-  if (text.length < 8) {
-    return NextResponse.json({ error: "text-too-short" }, { status: 400 });
-  }
+  const pipeline = await runInboxCapturePipeline(text, {
+    householdId: householdIdInput,
+    apply: wantsInboxApply(applyMode) ? applyMode : undefined,
+  });
 
-  const result = await parseSmartCaptureInput(text);
-
-  if (!wantsApply(applyMode)) {
-    return NextResponse.json(result);
-  }
-
-  const householdResolved = resolveInboxWebhookHouseholdId(householdIdInput);
-  if ("error" in householdResolved) {
+  if ("error" in pipeline) {
     return NextResponse.json(
-      { error: householdResolved.error, parse: result },
-      { status: householdResolved.status },
+      {
+        error: pipeline.error,
+        ...(pipeline.parse ? { parse: pipeline.parse } : {}),
+      },
+      { status: pipeline.status },
     );
   }
 
-  try {
-    const applied = await applySmartCaptureToHousehold(
-      householdResolved.householdId,
-      result,
-      applyMode === true ? "auto" : applyMode,
-    );
-    return NextResponse.json({ ...result, applied });
-  } catch (err) {
-    const message = err instanceof Error ? err.message : "apply-failed";
-    const status =
-      message === "no-apply-target"
-        ? 422
-        : message === "household-not-found"
-          ? 404
-          : message === "service-role-required"
-            ? 503
-            : 500;
-    return NextResponse.json({ error: message, parse: result }, { status });
+  if (pipeline.kind === "parse") {
+    return NextResponse.json(pipeline.result);
   }
+
+  return NextResponse.json({ ...pipeline.result, applied: pipeline.applied });
 }
