@@ -39,7 +39,7 @@ Env-Referenz: [V04_INTEGRATIONS_PRODUCTION.md](./V04_INTEGRATIONS_PRODUCTION.md)
 | 7 | **Kalender ICS-Abo** (Settings) | Link generierbar wenn `CALENDAR_FEED_SIGNING_SECRET` gesetzt |
 | 8 | **Google/Outlook verbinden** | OAuth Callback ohne Fehler; Push- und Import-Button melden Erfolg (`docs/CALENDAR_IMPORT.md`) |
 | 9 | **Inbox capture** | `POST /api/inbox/capture` mit Bearer → Parse-JSON |
-| 10 | **Resend inbound** | Testmail → Webhook 200, Response enthält `emailId` + Parse |
+| 10 | **Resend inbound** | Unauthed `POST /api/inbox/resend` → JSON (`503` ohne Env, kein Login-Redirect); Testmail → Webhook 200 + `emailId` |
 
 ---
 

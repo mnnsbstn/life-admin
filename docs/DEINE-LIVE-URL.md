@@ -42,3 +42,11 @@
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | *(Supabase → Settings → API → anon/publishable)* |
 
 Danach: **Deployments → Redeploy**.
+
+## Resend Inbound (optional)
+
+| Resend Webhook URL | `https://life-admin-sand-nu.vercel.app/api/inbox/resend` |
+| Vercel (serverseitig) | `RESEND_API_KEY`, `RESEND_WEBHOOK_SECRET` |
+| Optional Auto-Apply | `INBOX_WEBHOOK_AUTO_APPLY`, `INBOX_WEBHOOK_HOUSEHOLD_ID`, `SUPABASE_SERVICE_ROLE_KEY` |
+
+Einstellungen in der App zeigt die Webhook-URL und ob die Env-Vars erkannt sind. Details: `docs/RESEND_INBOUND.md`.

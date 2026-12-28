@@ -18,6 +18,7 @@ import { isGitHubPagesPreview } from "@/lib/deployment-mode";
 import { getRuntimeDataBackendLabel } from "@/lib/supabase/env";
 import { GoogleCalendarPanel } from "@/features/settings/components/google-calendar-panel";
 import { MicrosoftCalendarPanel } from "@/features/settings/components/microsoft-calendar-panel";
+import { ResendInboundHint } from "@/features/settings/components/resend-inbound-hint";
 import { HouseholdCalendarExport } from "@/features/settings/components/household-calendar-export";
 import type { UserCalendarConnection } from "@/lib/domain/types";
 import type { CalendarEventInput } from "@/lib/calendar/types";
@@ -42,6 +43,8 @@ interface SettingsViewProps {
   googleCalendarConnection: UserCalendarConnection | null;
   microsoftCalendarOAuthConfigured: boolean;
   microsoftCalendarConnection: UserCalendarConnection | null;
+  resendInboundConfigured: boolean;
+  inboxAutoApplyConfigured: boolean;
 }
 
 const roleLabels: Record<HouseholdMemberRole, string> = {
@@ -69,6 +72,8 @@ export function SettingsView({
   googleCalendarConnection,
   microsoftCalendarOAuthConfigured,
   microsoftCalendarConnection,
+  resendInboundConfigured,
+  inboxAutoApplyConfigured,
 }: SettingsViewProps) {
   const diagnostics = getRepositoryDiagnostics();
   const isOwner = memberRole === "owner";
@@ -170,27 +175,26 @@ export function SettingsView({
           <DetailField
             label="E-Mail-Inbox"
             value={
-              <span className="text-sm text-muted-foreground">
-                UI:{" "}
-                <Link href="/capture" className="underline underline-offset-2">
-                  Smart Capture
-                </Link>
-                . Automation:{" "}
-                <code className="rounded bg-muted px-1 text-xs">
-                  POST /api/inbox/capture
-                </code>{" "}
-                (<code className="rounded bg-muted px-1 text-xs">INBOX_WEBHOOK_SECRET</code>
-                , optional{" "}
-                <code className="rounded bg-muted px-1 text-xs">apply</code> +{" "}
-                <code className="rounded bg-muted px-1 text-xs">
-                  INBOX_WEBHOOK_HOUSEHOLD_ID
-                </code>
-                ). Resend inbound:{" "}
-                <code className="rounded bg-muted px-1 text-xs">
-                  POST /api/inbox/resend
-                </code>{" "}
-                — <code className="text-xs">docs/RESEND_INBOUND.md</code>
-              </span>
+              <div className="flex flex-col gap-3">
+                <p className="text-sm text-muted-foreground">
+                  UI:{" "}
+                  <Link href="/capture" className="underline underline-offset-2">
+                    Smart Capture
+                  </Link>
+                  . Bearer-Webhook:{" "}
+                  <code className="rounded bg-muted px-1 text-xs">
+                    POST /api/inbox/capture
+                  </code>{" "}
+                  — <code className="text-xs">docs/INBOX_WEBHOOK.md</code>
+                </p>
+                {!readOnlyDemo ? (
+                  <ResendInboundHint
+                    appOrigin={appOrigin}
+                    resendInboundConfigured={resendInboundConfigured}
+                    inboxAutoApplyConfigured={inboxAutoApplyConfigured}
+                  />
+                ) : null}
+              </div>
             }
           />
         </DetailFieldList>
