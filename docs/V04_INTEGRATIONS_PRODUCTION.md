@@ -67,7 +67,8 @@ Optional gleiche Auto-Apply-Env wie oben (`INBOX_WEBHOOK_*` + `SUPABASE_SERVICE_
 |----------|--------|
 | `NEXT_PUBLIC_DATA_SOURCE=supabase` | Echte Daten |
 | `NEXT_PUBLIC_SUPABASE_URL` / `ANON_KEY` | Client + Server Auth |
-| `CRON_SECRET` | Vercel Cron `/api/health/supabase` (falls gesetzt in `vercel.json`) |
+
+Vercel Cron ruft täglich `/api/health/supabase` auf (`vercel.json`) — keine Extra-Env nötig.
 
 ---
 
