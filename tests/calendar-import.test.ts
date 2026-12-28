@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 
 import { DEMO_HOUSEHOLD_ID } from "@/lib/constants";
 import {
+  dueDateFromEventDateTime,
   importCalendarCandidates,
   parseGoogleCalendarListItem,
   parseMicrosoftCalendarListItem,
@@ -26,6 +27,17 @@ describe("calendar import parsers", () => {
       start: { dateTime: "2027-03-15T14:30:00+01:00" },
     });
     assert.equal(parsed?.dueDate, "2027-03-15");
+  });
+
+  it("keeps calendar-local date regardless of server TZ", () => {
+    assert.equal(
+      dueDateFromEventDateTime("2027-03-15T00:30:00+01:00"),
+      "2027-03-15",
+    );
+    assert.equal(
+      dueDateFromEventDateTime("2027-06-01T09:00:00.0000000", "Europe/Berlin"),
+      "2027-06-01",
+    );
   });
 
   it("parses microsoft calendarView rows", () => {

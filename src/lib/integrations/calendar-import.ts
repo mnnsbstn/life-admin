@@ -1,4 +1,4 @@
-import { addDays, format, subDays } from "date-fns";
+import { addDays, subDays } from "date-fns";
 
 import type { CalendarProvider } from "@/lib/domain/types";
 import { getRepositories } from "@/lib/repositories";
@@ -61,6 +61,7 @@ export function parseMicrosoftCalendarListItem(
   if (!title) return null;
   const dueDate = calendarStartToDueDate({
     dateTime: item.start?.dateTime,
+    timeZone: item.start?.timeZone,
   });
   if (!dueDate) return null;
   return {
@@ -74,17 +75,37 @@ export function parseMicrosoftCalendarListItem(
 function calendarStartToDueDate(start?: {
   date?: string;
   dateTime?: string;
+  timeZone?: string;
 }): string | null {
   if (!start) return null;
   if (start.date) {
     return /^\d{4}-\d{2}-\d{2}$/.test(start.date) ? start.date : null;
   }
   if (start.dateTime) {
-    const parsed = Date.parse(start.dateTime);
-    if (Number.isNaN(parsed)) return null;
-    return format(new Date(parsed), "yyyy-MM-dd");
+    return dueDateFromEventDateTime(start.dateTime, start.timeZone);
   }
   return null;
+}
+
+/** Calendar-local YYYY-MM-DD without using the server timezone. */
+export function dueDateFromEventDateTime(
+  dateTime: string,
+  timeZone?: string,
+): string | null {
+  const trimmed = dateTime.trim();
+  const datePrefix = trimmed.match(/^(\d{4}-\d{2}-\d{2})/);
+  if (!datePrefix) return null;
+
+  const hasExplicitOffset = /(?:Z|[+-]\d{2}:?\d{2})$/i.test(trimmed);
+  if (hasExplicitOffset) {
+    return datePrefix[1];
+  }
+
+  if (timeZone) {
+    return datePrefix[1];
+  }
+
+  return datePrefix[1];
 }
 
 export async function importCalendarCandidates(
