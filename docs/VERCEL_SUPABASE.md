@@ -89,6 +89,24 @@ Speichern. Kein Redeploy nötig, wenn Env-Vars schon gesetzt waren.
 
 ---
 
+## Tägliche Prüfung von Supabase
+
+[Vercel Cron](https://vercel.com/docs/schedules/cron-jobs) ruft in der Produktion
+täglich im Zeitfenster von 05:00 bis 05:59 UTC `/api/health/supabase` auf.
+Der Zeitplan steht in [vercel.json](../vercel.json). Unter **Schedules → Cron Jobs**
+zeigt Vercel die Ausführungen an.
+
+Nach der Prüfung von Supabase Auth fragt Life Admin über die Data API die Tabellen
+`home_items`, `documents` und `reminders` ab. Die drei `HEAD`-Anfragen mit `limit=0`
+verwenden den öffentlichen Schlüssel, übertragen keine Datensätze und ändern nichts.
+HTTP 200 mit `ok: true` und `database: true` bestätigt den Erfolg.
+Bei HTTP 503 gibt `reason` die Fehlerursache an.
+
+Die regelmäßigen Abfragen senken das Risiko einer Pause wegen geringer Aktivität.
+Im [kostenlosen Supabase-Tarif](https://supabase.com/docs/guides/platform/free-project-pausing)
+bleibt die automatische Pause möglich. Ein bereits pausiertes Projekt muss im
+Supabase-Dashboard reaktiviert werden.
+
 ## Troubleshooting
 
 | Symptom | Check |
