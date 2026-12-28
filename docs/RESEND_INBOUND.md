@@ -42,3 +42,15 @@ Parse-only (default): omit `INBOX_WEBHOOK_AUTO_APPLY` or set it to `false`.
 Same shapes as the capture webhook: `SmartCaptureResult`, optionally `applied`, plus `emailId`. Non-`email.received` events return `{ "ok": true, "ignored": "<type>" }`.
 
 GitHub Pages static demo does not expose this route.
+
+## Go-live (Schritt-für-Schritt)
+
+Vollständige Env-Übersicht: [V04_INTEGRATIONS_PRODUCTION.md](./V04_INTEGRATIONS_PRODUCTION.md).
+
+1. Vercel Production: `RESEND_API_KEY`, `RESEND_WEBHOOK_SECRET`, `LIFE_ADMIN_APP_ORIGIN` (oder bekannte Vercel-URL).
+2. Resend: Receiving für deine Domain aktivieren.
+3. Webhook-URL: `https://DEINE-URL/api/inbox/resend`, Event `email.received`.
+4. Optional Auto-Apply: `INBOX_WEBHOOK_AUTO_APPLY=auto`, `INBOX_WEBHOOK_HOUSEHOLD_ID=<uuid>`, `SUPABASE_SERVICE_ROLE_KEY`.
+5. Testmail an die Inbound-Adresse senden; in Resend Webhook-Logs `200` prüfen. Response JSON sollte `emailId` enthalten.
+
+Parse-only reicht zum ersten Test ohne `INBOX_WEBHOOK_AUTO_APPLY`.

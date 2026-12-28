@@ -12,3 +12,10 @@ export async function syncMicrosoftCalendarAction(): Promise<{
 }> {
   return blocked();
 }
+
+export async function importMicrosoftCalendarAction(): Promise<{
+  created: number;
+  skipped: number;
+}> {
+  return blocked();
+}

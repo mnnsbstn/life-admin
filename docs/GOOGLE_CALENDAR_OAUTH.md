@@ -23,10 +23,9 @@ Apply migration `20261111130000_calendar_integrations.sql` (`user_calendar_conne
 ## Flow
 
 1. Settings → **Google Kalender verbinden** → Google consent → callback stores refresh token (RLS: own row only).
-2. **Jetzt synchronisieren** — inserts missing events; skips already synced sources.
+2. **Nach Google pushen** — inserts/updates missing events; skips unchanged sources.
+3. **Von Google importieren** — pulls events into reminders — [CALENDAR_IMPORT.md](./CALENDAR_IMPORT.md).
 
 ## Limits (V0.4)
-
-- Push only (no import from Google).
 - **Reminders:** edit/abschließen/löschen aktualisiert bzw. entfernt den Google-Termin, wenn er zuvor synchronisiert wurde.
 - **Vertrags-Termine:** Bearbeiten/Löschen spiegelt Kündigung/Ende in verbundene Kalender (wenn synchronisiert).

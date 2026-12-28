@@ -70,6 +70,19 @@ export const mockCalendarIntegrationRepository: CalendarIntegrationRepository =
       return synced.get(syncKey(userId, provider, sourceKind, sourceId)) ?? null;
     },
 
+    async getSyncedEventByExternalId(userId, provider, externalEventId) {
+      for (const row of synced.values()) {
+        if (
+          row.userId === userId &&
+          row.provider === provider &&
+          row.externalEventId === externalEventId
+        ) {
+          return row;
+        }
+      }
+      return null;
+    },
+
     async recordSyncedEvent(input) {
       const key = syncKey(
         input.userId,

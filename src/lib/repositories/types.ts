@@ -140,6 +140,11 @@ export interface CalendarIntegrationRepository {
     sourceKind: string,
     sourceId: string,
   ): Promise<CalendarSyncedEvent | null>;
+  getSyncedEventByExternalId(
+    userId: UUID,
+    provider: CalendarProvider,
+    externalEventId: string,
+  ): Promise<CalendarSyncedEvent | null>;
   recordSyncedEvent(
     row: Omit<CalendarSyncedEvent, "id" | "createdAt"> & { id?: UUID },
   ): Promise<CalendarSyncedEvent>;

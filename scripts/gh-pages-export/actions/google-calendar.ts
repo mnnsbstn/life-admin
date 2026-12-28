@@ -13,3 +13,10 @@ export async function syncGoogleCalendarAction(): Promise<{
   return blocked();
 }
 
+export async function importGoogleCalendarAction(): Promise<{
+  created: number;
+  skipped: number;
+}> {
+  return blocked();
+}
+
