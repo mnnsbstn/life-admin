@@ -9,6 +9,8 @@ import {
   githubPagesAppOrigin,
   isStaticExportBuild,
 } from "@/lib/deployment-mode";
+import { isInboxAutoApplyConfigured } from "@/lib/inbox/capture-pipeline";
+import { isResendInboundConfigured } from "@/lib/inbox/resend-received-email";
 import { isInvitationEmailConfigured } from "@/lib/email/invitation-mailer";
 import { isSmartCaptureLlmConfigured } from "@/lib/smart-capture/llm";
 import { buildHouseholdCalendarEvents } from "@/lib/calendar/household-feed";
@@ -81,6 +83,8 @@ export default async function SettingsPage() {
       googleCalendarConnection={googleCalendarConnection}
       microsoftCalendarOAuthConfigured={isMicrosoftCalendarOAuthConfigured()}
       microsoftCalendarConnection={microsoftCalendarConnection}
+      resendInboundConfigured={isResendInboundConfigured()}
+      inboxAutoApplyConfigured={isInboxAutoApplyConfigured()}
     />
   );
 }

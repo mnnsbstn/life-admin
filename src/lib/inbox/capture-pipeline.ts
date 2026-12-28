@@ -19,6 +19,13 @@ export function wantsInboxApply(
   );
 }
 
+export function isInboxAutoApplyConfigured(): boolean {
+  return Boolean(
+    inboxAutoApplyFromEnv() &&
+      process.env.INBOX_WEBHOOK_HOUSEHOLD_ID?.trim(),
+  );
+}
+
 export function inboxAutoApplyFromEnv(): SmartCaptureApplyMode | undefined {
   const raw = process.env.INBOX_WEBHOOK_AUTO_APPLY?.trim().toLowerCase();
   if (!raw || raw === "0" || raw === "false" || raw === "no") return undefined;

@@ -43,6 +43,10 @@ Same shapes as the capture webhook: `SmartCaptureResult`, optionally `applied`, 
 
 GitHub Pages static demo does not expose this route.
 
+## Auth / Proxy
+
+`/api/inbox/resend` and `/api/inbox/capture` are **public** in `proxy.ts` (no Supabase session). Resend must receive JSON errors (`401` Svix, `503` unconfigured), not an HTML login redirect.
+
 ## Go-live (Schritt-für-Schritt)
 
 Vollständige Env-Übersicht: [V04_INTEGRATIONS_PRODUCTION.md](./V04_INTEGRATIONS_PRODUCTION.md).
