@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
   disconnectMicrosoftCalendarAction,
+  importMicrosoftCalendarAction,
   syncMicrosoftCalendarAction,
 } from "@/lib/actions/microsoft-calendar";
 import type { UserCalendarConnection } from "@/lib/domain/types";
@@ -81,6 +82,19 @@ export function MicrosoftCalendarPanel({
     });
   };
 
+  const importFromCalendar = () => {
+    startTransition(async () => {
+      try {
+        const result = await importMicrosoftCalendarAction();
+        toast.success(
+          `Import: ${result.created} Erinnerungen neu, ${result.skipped} übersprungen.`,
+        );
+      } catch {
+        toast.error("Import fehlgeschlagen.");
+      }
+    });
+  };
+
   if (!connection) {
     return (
       <div className="flex flex-col gap-2">
@@ -110,7 +124,17 @@ export function MicrosoftCalendarPanel({
           onClick={sync}
         >
           {pending ? <Loader2 className="size-4 animate-spin" /> : null}
-          Jetzt synchronisieren
+          Nach Outlook pushen
+        </Button>
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          disabled={pending}
+          onClick={importFromCalendar}
+        >
+          {pending ? <Loader2 className="size-4 animate-spin" /> : null}
+          Von Outlook importieren
         </Button>
         <Button
           type="button"

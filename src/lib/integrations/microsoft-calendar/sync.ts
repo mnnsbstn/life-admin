@@ -46,6 +46,49 @@ export async function upsertMicrosoftCalendarEvent(
   return data.id;
 }
 
+export async function listMicrosoftCalendarEvents(
+  accessToken: string,
+  options: { timeMin: string; timeMax: string; nextLink?: string },
+): Promise<{
+  items: Array<{
+    id?: string;
+    subject?: string;
+    bodyPreview?: string;
+    isCancelled?: boolean;
+    start?: { dateTime?: string; timeZone?: string };
+  }>;
+  nextLink?: string;
+}> {
+  const url =
+    options.nextLink ??
+    `https://graph.microsoft.com/v1.0/me/calendarView?startDateTime=${encodeURIComponent(options.timeMin)}&endDateTime=${encodeURIComponent(options.timeMax)}&$top=100`;
+
+  const res = await fetch(url, {
+    headers: { Authorization: `Bearer ${accessToken}` },
+  });
+
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(`Microsoft calendarView failed: ${text.slice(0, 200)}`);
+  }
+
+  const data = (await res.json()) as {
+    value?: Array<{
+      id?: string;
+      subject?: string;
+      bodyPreview?: string;
+      isCancelled?: boolean;
+      start?: { dateTime?: string; timeZone?: string };
+    }>;
+    "@odata.nextLink"?: string;
+  };
+
+  return {
+    items: data.value ?? [],
+    nextLink: data["@odata.nextLink"],
+  };
+}
+
 export async function ensureMicrosoftAccessToken(
   connection: UserCalendarConnection,
   updateAccessToken: (

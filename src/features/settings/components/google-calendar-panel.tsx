@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
   disconnectGoogleCalendarAction,
+  importGoogleCalendarAction,
   syncGoogleCalendarAction,
 } from "@/lib/actions/google-calendar";
 import type { UserCalendarConnection } from "@/lib/domain/types";
@@ -82,6 +83,19 @@ export function GoogleCalendarPanel({
     });
   };
 
+  const importFromCalendar = () => {
+    startTransition(async () => {
+      try {
+        const result = await importGoogleCalendarAction();
+        toast.success(
+          `Import: ${result.created} Erinnerungen neu, ${result.skipped} übersprungen.`,
+        );
+      } catch {
+        toast.error("Import fehlgeschlagen.");
+      }
+    });
+  };
+
   if (!connection) {
     return (
       <div className="flex flex-col gap-2">
@@ -112,7 +126,17 @@ export function GoogleCalendarPanel({
           onClick={sync}
         >
           {pending ? <Loader2 className="size-4 animate-spin" /> : null}
-          Jetzt synchronisieren
+          Nach Google pushen
+        </Button>
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          disabled={pending}
+          onClick={importFromCalendar}
+        >
+          {pending ? <Loader2 className="size-4 animate-spin" /> : null}
+          Von Google importieren
         </Button>
         <Button
           type="button"

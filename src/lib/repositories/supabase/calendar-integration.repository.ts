@@ -152,6 +152,22 @@ export const supabaseCalendarIntegrationRepository: CalendarIntegrationRepositor
       return data ? mapSynced(data as SyncedRow) : null;
     },
 
+    async getSyncedEventByExternalId(userId, provider, externalEventId) {
+      const supabase = await createSupabaseServerClient();
+      if (!supabase) return null;
+
+      const { data, error } = await supabase
+        .from("calendar_synced_events")
+        .select("*")
+        .eq("user_id", userId)
+        .eq("provider", provider)
+        .eq("external_event_id", externalEventId)
+        .maybeSingle();
+
+      if (error) throw new Error(error.message);
+      return data ? mapSynced(data as SyncedRow) : null;
+    },
+
     async recordSyncedEvent(input) {
       const supabase = await createSupabaseServerClient();
       if (!supabase) throw new Error("Supabase not configured");

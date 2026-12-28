@@ -94,6 +94,55 @@ export async function deleteGoogleCalendarEvent(
   }
 }
 
+export async function listGoogleCalendarEvents(
+  accessToken: string,
+  calendarId: string,
+  options: { timeMin: string; timeMax: string; pageToken?: string },
+): Promise<{
+  items: Array<{
+    id?: string;
+    summary?: string;
+    description?: string;
+    status?: string;
+    start?: { date?: string; dateTime?: string };
+  }>;
+  nextPageToken?: string;
+}> {
+  const params = new URLSearchParams({
+    singleEvents: "true",
+    orderBy: "startTime",
+    timeMin: options.timeMin,
+    timeMax: options.timeMax,
+    maxResults: "250",
+  });
+  if (options.pageToken) params.set("pageToken", options.pageToken);
+
+  const res = await fetch(
+    `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(calendarId)}/events?${params}`,
+    {
+      headers: { Authorization: `Bearer ${accessToken}` },
+    },
+  );
+
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(`Google Calendar list failed: ${text.slice(0, 200)}`);
+  }
+
+  const data = (await res.json()) as {
+    items?: Array<{
+      id?: string;
+      summary?: string;
+      description?: string;
+      status?: string;
+      start?: { date?: string; dateTime?: string };
+    }>;
+    nextPageToken?: string;
+  };
+
+  return { items: data.items ?? [], nextPageToken: data.nextPageToken };
+}
+
 export async function ensureGoogleAccessToken(
   connection: UserCalendarConnection,
   updateAccessToken: (

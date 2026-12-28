@@ -75,7 +75,7 @@ Vercel Cron ruft täglich `/api/health/supabase` auf (`vercel.json`) — keine E
 ## Reihenfolge beim Rollout
 
 1. Basis V1 (Supabase + Auth) — [V1_PRODUCTION_SETUP.md](./V1_PRODUCTION_SETUP.md)
-2. Kalender-Feed-Secret + optional OAuth (Push)
+2. Kalender-Feed-Secret + optional OAuth (Push + Import)
 3. Inbox Bearer-Webhook testen
 4. Resend Inbound (Webhook + Testmail)
 

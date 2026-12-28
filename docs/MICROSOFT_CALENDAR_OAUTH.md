@@ -1,6 +1,6 @@
 # Microsoft Calendar OAuth (SBSTN-117)
 
-Same push-only model as Google: connect in settings, **Jetzt synchronisieren** creates missing all-day events in the default Outlook calendar via Microsoft Graph.
+Connect in settings, **Nach Outlook pushen** syncs Life Admin items to Graph, **Von Outlook importieren** pulls events as reminders — [CALENDAR_IMPORT.md](./CALENDAR_IMPORT.md).
 
 ## Azure app registration
 
@@ -24,7 +24,5 @@ Also requires OAuth state signing (`GOOGLE_OAUTH_STATE_SECRET` or `CALENDAR_FEED
 Run migrations through `20261111140000_calendar_provider_microsoft.sql` (`calendar_provider` enum value `microsoft`).
 
 ## Limits (V0.4)
-
-- Push only (no import from Outlook).
 - **Reminders:** edit, complete, or delete updates or removes the Graph event when previously synced (same as Google).
 - Contract milestones: mirror on contract edit/delete when previously synced (same as Google).
