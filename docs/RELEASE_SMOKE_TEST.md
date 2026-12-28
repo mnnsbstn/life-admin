@@ -29,6 +29,18 @@ Prüft u. a. Login-Seite (200), Auth-Gate `/today` (307), `/api/health/supabase`
 
 Voraussetzung Auth: [SBSTN-101](https://linear.app/mnnsbstn/issue/SBSTN-101/release-supabase-auth-urls-and-e-mail-einstellungen) — URLs + **E-Mail-Bestätigung** (siehe unten).
 
+### V0.4 Integrationen (optional, nach Env-Setup)
+
+Env-Referenz: [V04_INTEGRATIONS_PRODUCTION.md](./V04_INTEGRATIONS_PRODUCTION.md)
+
+| # | Check | Erwartung |
+|---|--------|-----------|
+| 6 | **Smart Capture** `/capture` | Paste-Text → Vorschläge |
+| 7 | **Kalender ICS-Abo** (Settings) | Link generierbar wenn `CALENDAR_FEED_SIGNING_SECRET` gesetzt |
+| 8 | **Google/Outlook verbinden** | OAuth Callback ohne Fehler, Sync-Button meldet Erfolg |
+| 9 | **Inbox capture** | `POST /api/inbox/capture` mit Bearer → Parse-JSON |
+| 10 | **Resend inbound** | Testmail → Webhook 200, Response enthält `emailId` + Parse |
+
 ---
 
 ## Stand 4. Nov. 2026 (Agent)
