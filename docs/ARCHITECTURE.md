@@ -236,13 +236,14 @@ Erkennung: `lib/deployment-mode.ts` (`NEXT_PUBLIC_GITHUB_PAGES`).
 - ~~Inbox Webhook (parse)~~ — `docs/INBOX_WEBHOOK.md`, SBSTN-116
 - ~~Inbox Webhook auto-apply~~ — `apply` + `householdId` / `INBOX_WEBHOOK_HOUSEHOLD_ID`, SBSTN-118
 - ~~Resend inbound webhook~~ — `docs/RESEND_INBOUND.md`, SBSTN-169
-- V0.4 Prod-Checklist Integrationen — `docs/V04_INTEGRATIONS_PRODUCTION.md`
+- ~~V0.4 Prod-Checklist Integrationen~~ — `docs/V04_INTEGRATIONS_PRODUCTION.md`, SBSTN-171
+- Kalender-Import (Pull → Erinnerungen) — `docs/CALENDAR_IMPORT.md`, SBSTN-172
 
 ---
 
 ## 12. Bewusst nicht im Scope (V1 / light V0.3)
 
-Noch offen oder nur als **light** umgesetzt: Kalender-**Import** (Pull aus Google/Outlook; Push ist live), Banking-Anbindung, OCR/PDF-Ingest, Push-Notifications, vollständiges Finance-Tracking. Erledigt als light V0.3: Smart Capture, Resend-Einladungen, Google-/.ics-Export, `mailto`-Share (`docs/SMART_CAPTURE.md`, `docs/INVITATION_EMAIL.md`, `docs/CALENDAR_EMAIL.md`).
+Noch offen oder nur als **light** umgesetzt: vollständiger Kalender-Zwei-Wege-Sync, Banking-Anbindung, OCR/PDF-Ingest, Push-Notifications, vollständiges Finance-Tracking. Erledigt als light V0.3: Smart Capture, Resend-Einladungen, Google-/.ics-Export, `mailto`-Share (`docs/SMART_CAPTURE.md`, `docs/INVITATION_EMAIL.md`, `docs/CALENDAR_EMAIL.md`).
 
 ---
 
