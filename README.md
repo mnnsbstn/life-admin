@@ -6,7 +6,7 @@ Open the Today dashboard to see what needs your attention and which deadlines ar
 [![View on GitHub](https://img.shields.io/badge/View_on-GitHub-181717?logo=github&logoColor=white)](https://github.com/mnnsbstn/life-admin)
 [![GitHub Stars](https://img.shields.io/github/stars/mnnsbstn/life-admin?style=social&label=Stars)](https://github.com/mnnsbstn/life-admin/stargazers)
 [![GitHub Forks](https://img.shields.io/github/forks/mnnsbstn/life-admin?style=social&label=Fork)](https://github.com/mnnsbstn/life-admin/forks)
-![License not specified](https://img.shields.io/badge/license-not_specified-707780)
+[![MIT License](https://img.shields.io/github/license/mnnsbstn/life-admin?color=409c51)](LICENSE)
 
 **Roadmap & status:** [Linear — Life Admin](https://linear.app/mnnsbstn/project/life-admin-f1ba6d229b25) · [Linear sync](docs/LINEAR.md) · [V1 release playbook](docs/RELEASE_V1.md)
 
@@ -84,3 +84,7 @@ Full reference: **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** (domain-first, 
 ## Deliberately not in V1
 
 AI input, banking/calendar/email integrations, real banking hooks. **V0.3** adds Vehicles, Money, and Family modules. Household invite **emails** via Resend: [docs/INVITATION_EMAIL.md](docs/INVITATION_EMAIL.md). **Smart Capture:** [docs/SMART_CAPTURE.md](docs/SMART_CAPTURE.md). **Calendar & email (light):** [docs/CALENDAR_EMAIL.md](docs/CALENDAR_EMAIL.md).
+
+## License
+
+This project is released under the [MIT License](LICENSE). Third-party libraries retain their own licenses.
