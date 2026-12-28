@@ -56,3 +56,13 @@ Keys **nicht** ins Git committen; nur in Vercel (und lokal `.env.local`) setzen.
 Wenn alles grün: [SBSTN-55](https://linear.app/mnnsbstn/issue/SBSTN-55) in Linear auf **Done**.
 
 Ausführliche Referenz: [VERCEL_SUPABASE.md](./VERCEL_SUPABASE.md)
+
+---
+
+## V0.4 — Optionale Integrationen
+
+Kalender-OAuth, Inbox-Webhooks und Resend Inbound sind **nicht** für den V1-Kern nötig. Checkliste inkl. Env-Tabellen und `curl`-Beispielen:
+
+**[V04_INTEGRATIONS_PRODUCTION.md](./V04_INTEGRATIONS_PRODUCTION.md)**
+
+Kurz: `LIFE_ADMIN_APP_ORIGIN` auf die Production-URL setzen; OAuth-Callbacks und Resend-Webhook auf dieselbe Origin zeigen lassen.

@@ -231,16 +231,18 @@ Erkennung: `lib/deployment-mode.ts` (`NEXT_PUBLIC_GITHUB_PAGES`).
 - ~~Kalender-Abo-Feed~~ — signierte ICS-URL (`docs/CALENDAR_EMAIL.md`, SBSTN-113)
 - ~~Google Calendar OAuth (Push)~~ — `docs/GOOGLE_CALENDAR_OAUTH.md`, SBSTN-114
 - ~~Microsoft Calendar OAuth (Push)~~ — `docs/MICROSOFT_CALENDAR_OAUTH.md`, SBSTN-117
-- Kalender Reminder-Mirror (Update/Löschen) — SBSTN-167
+- ~~Kalender Reminder-Mirror (Update/Löschen)~~ — SBSTN-167
+- ~~Vertrags-Kalender-Mirror~~ — SBSTN-168
 - ~~Inbox Webhook (parse)~~ — `docs/INBOX_WEBHOOK.md`, SBSTN-116
 - ~~Inbox Webhook auto-apply~~ — `apply` + `householdId` / `INBOX_WEBHOOK_HOUSEHOLD_ID`, SBSTN-118
-- Resend inbound webhook — `docs/RESEND_INBOUND.md`, SBSTN-169
+- ~~Resend inbound webhook~~ — `docs/RESEND_INBOUND.md`, SBSTN-169
+- V0.4 Prod-Checklist Integrationen — `docs/V04_INTEGRATIONS_PRODUCTION.md`
 
 ---
 
 ## 12. Bewusst nicht im Scope (V1 / light V0.3)
 
-Noch offen oder nur als **light** umgesetzt: OAuth-Kalender/Inbox-Sync, Banking-Anbindung, OCR/PDF-Ingest, Push-Notifications, vollständiges Finance-Tracking. Erledigt als light V0.3: Smart Capture, Resend-Einladungen, Google-/.ics-Export, `mailto`-Share (`docs/SMART_CAPTURE.md`, `docs/INVITATION_EMAIL.md`, `docs/CALENDAR_EMAIL.md`).
+Noch offen oder nur als **light** umgesetzt: Kalender-**Import** (Pull aus Google/Outlook; Push ist live), Banking-Anbindung, OCR/PDF-Ingest, Push-Notifications, vollständiges Finance-Tracking. Erledigt als light V0.3: Smart Capture, Resend-Einladungen, Google-/.ics-Export, `mailto`-Share (`docs/SMART_CAPTURE.md`, `docs/INVITATION_EMAIL.md`, `docs/CALENDAR_EMAIL.md`).
 
 ---
 
